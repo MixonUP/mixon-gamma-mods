@@ -12,6 +12,8 @@
 		kbu_rad / kbu_chem / kbu_burn / kbu_shock / kbu_psy - incoming hit power reduction
 		kbu_back    - fire_wound / wound / explosion reduction for hits coming from behind
 		kbu_slots   - extra artefact belt slots (engine hook _G.CCustomOutfit_get_artefact_count)
+		kbu_slot_alt - radiation + psy reduction given instead of a slot that does not fit
+		              (the engine UI has exactly 5 belt cells, so an outfit with 5 gets no 6th)
 		kbu_sprint / kbu_run / kbu_jump - movement multipliers (speed.script / jump.script)
 		kbu_reload  - weapon reload animation speed
 		kbu_magload - Mags Redux magazine load / unload speed
@@ -28,12 +30,13 @@
 local BACKPACK_SLOT = 13
 local TICK_MS       = 1000
 local MAX_REDUCTION = 0.5    -- hard cap for any summed damage reduction
-local MAX_BELT      = 5      -- the inventory UI draws 5 belt cells (system.ltx max_belt)
+local MAX_BELT      = 5      -- engine limit: CUIActorMenu has fixed arrays of 5 belt cells (e_af_count)
 local BACK_DOT      = 0.5    -- cos(60 deg): hit direction vs. view direction
 
 local KEYS = {
 	"kbu_drain", "kbu_regen", "kbu_rad", "kbu_chem", "kbu_burn", "kbu_shock", "kbu_psy",
 	"kbu_back", "kbu_slots", "kbu_sprint", "kbu_run", "kbu_jump", "kbu_reload", "kbu_magload",
+	"kbu_slot_alt",
 }
 
 -- current summed effects (all zero when no upgraded backpack is worn)
@@ -50,6 +53,8 @@ local hit_key    = {}      -- hit type -> eff key
 local back_types = {}      -- hit types affected by the kevlar insert
 local reload_anm = {}      -- anm name -> bool (cache)
 local last_slots = 0
+local slot_bonus = 0       -- rad / psy reduction from slots that do not fit on the belt
+local belt_raw   = false   -- true: the belt hook returns the outfit's own slot count
 
 local function opt(key)
 	if kreiser_bpu_mcm and kreiser_bpu_mcm.get then
@@ -70,15 +75,16 @@ end
 ------------------------------------------------------------------------------------------
 local PROPS = {
 	prop_kbu_weight  = { key = "additional_inventory_weight", kind = "kg" },
-	prop_kbu_drain   = { key = "kbu_drain",   kind = "pct", sign = "-" },
+	prop_kbu_drain   = { key = "kbu_drain",   kind = "pct", sign = "+" },
 	prop_kbu_regen   = { key = "kbu_regen",   kind = "persec" },
-	prop_kbu_rad     = { key = "kbu_rad",     kind = "pct", sign = "-" },
-	prop_kbu_chem    = { key = "kbu_chem",    kind = "pct", sign = "-" },
-	prop_kbu_burn    = { key = "kbu_burn",    kind = "pct", sign = "-" },
-	prop_kbu_shock   = { key = "kbu_shock",   kind = "pct", sign = "-" },
-	prop_kbu_psy     = { key = "kbu_psy",     kind = "pct", sign = "-" },
-	prop_kbu_back    = { key = "kbu_back",    kind = "pct", sign = "-" },
+	prop_kbu_rad     = { key = "kbu_rad",     kind = "pct", sign = "+" },
+	prop_kbu_chem    = { key = "kbu_chem",    kind = "pct", sign = "+" },
+	prop_kbu_burn    = { key = "kbu_burn",    kind = "pct", sign = "+" },
+	prop_kbu_shock   = { key = "kbu_shock",   kind = "pct", sign = "+" },
+	prop_kbu_psy     = { key = "kbu_psy",     kind = "pct", sign = "+" },
+	prop_kbu_back    = { key = "kbu_back",    kind = "pct", sign = "+" },
 	prop_kbu_slots   = { key = "kbu_slots",   kind = "int" },
+	prop_kbu_slot_alt = { key = "kbu_slot_alt", kind = "pct", sign = "+" },
 	prop_kbu_sprint  = { key = "kbu_sprint",  kind = "pct", sign = "+" },
 	prop_kbu_run     = { key = "kbu_run",     kind = "pct", sign = "+" },
 	prop_kbu_jump    = { key = "kbu_jump",    kind = "pct", sign = "+" },
@@ -104,14 +110,99 @@ function prop_text(param1, name)
 	end
 
 	if p.kind == "kg" then
-		return string.format("%s +%s %s", title, tostring(round_idp(sum, 1)), game.translate_string("st_kg"))
+		return string.format("%s +%s %s", title, tostring(round_idp(sum, 2)), game.translate_string("st_kg"))
 	elseif p.kind == "int" then
 		return string.format("%s +%d", title, math.floor(sum + 0.5))
 	elseif p.kind == "persec" then
-		-- kbu_regen is a fraction of the full stamina bar per second
-		return string.format("%s +%.2f%s", title, sum * 100, game.translate_string("st_kbu_unit_persec"))
+		-- kbu_regen uses the outfit power_restore_speed scale: 0.0003 is shown "+3 %" like vanilla
+		return string.format("%s +%d %%", title, math.floor(sum * 10000 + 0.5))
 	end
-	return string.format("%s %s%d%%", title, p.sign or "+", math.floor(sum * 100 + 0.5))
+	-- same look as the outfit / helmet upgrades (z_inventory_upgrades): "<name> +3 %"
+	return string.format("%s %s%d %%", title, p.sign or "+", math.floor(sum * 100 + 0.5))
+end
+
+------------------------------------------------------------------------------------------
+-- Item tooltip: the GAMMA stats list of a backpack (utils_ui.stats_table["backpack"]) only
+-- knows the carry weight. The scripted effects are added there, with the same names and
+-- icons the outfit / helmet tooltips use, so an upgraded backpack shows what it gives.
+------------------------------------------------------------------------------------------
+-- key -> { stat row name, icon, magnitude, unit }
+local STAT_ROWS = {
+	{ "kbu_rad",     "ui_inv_outfit_radiation_protection",     "ui_am_propery_09",      100,  "st_perc" },
+	{ "kbu_chem",    "ui_inv_outfit_chemical_burn_protection", "ui_am_prop_chem",       100,  "st_perc" },
+	{ "kbu_burn",    "ui_inv_outfit_burn_protection",          "ui_am_prop_thermo",     100,  "st_perc" },
+	{ "kbu_shock",   "ui_inv_outfit_shock_protection",         "ui_am_prop_electro",    100,  "st_perc" },
+	{ "kbu_psy",     "ui_inv_outfit_telepatic_protection",     "ui_am_propery_11",      100,  "st_perc" },
+	{ "kbu_back",    "st_kbu_prop_back",                       "ui_am_prop_damage",     100,  "st_perc" },
+	{ "kbu_slots",   "ui_inv_outfit_artefact_count",           "ui_am_prop_artefact",   1,    "" },
+	{ "kbu_slot_alt", "st_kbu_prop_slot_alt",                  "ui_am_propery_09",      100,  "st_perc" },
+	{ "kbu_drain",   "st_kbu_prop_drain",                      "ui_am_propery_07",      100,  "st_perc" },
+	{ "kbu_regen",   "ui_inv_outfit_power_restore",            "ui_am_propery_07",      10000, "st_perc" },
+	{ "kbu_sprint",  "st_kbu_prop_sprint",                     "ui_am_prop_sprint",     100,  "st_perc" },
+	{ "kbu_run",     "st_kbu_prop_run",                        "ui_am_prop_sprint",     100,  "st_perc" },
+	{ "kbu_jump",    "st_kbu_prop_jump",                       "ui_am_prop_sprint",     100,  "st_perc" },
+	{ "kbu_reload",  "st_kbu_prop_reload",                     "ui_wp_prop_ergonomics", 100,  "st_perc" },
+	{ "kbu_magload", "st_kbu_prop_magload",                    "ui_wp_prop_ergonomics", 100,  "st_perc" },
+}
+
+local KEY_GROUP = {
+	kbu_rad = "en_hits", kbu_chem = "en_hits", kbu_burn = "en_hits", kbu_shock = "en_hits",
+	kbu_psy = "en_hits", kbu_back = "en_hits", kbu_drain = "en_stamina", kbu_regen = "en_stamina",
+	kbu_sprint = "en_mobility", kbu_run = "en_mobility", kbu_jump = "en_mobility",
+	kbu_reload = "en_reload", kbu_magload = "en_reload", kbu_slots = "en_slots",
+	kbu_slot_alt = "en_slots",
+}
+
+-- value_functor of the stats rows: what this backpack gives (MCM strength and switches applied,
+-- like rebuild() does for the worn one)
+function stat_value(obj, sec, key)
+	if not (obj and key and obj.iterate_installed_upgrades) then
+		return 0
+	end
+	local group = KEY_GROUP[key]
+	if group and opt(group) == false then
+		return 0
+	end
+	local sum = 0
+	obj:iterate_installed_upgrades(function(upgr)
+		local sect = ini_sys:r_string_ex(upgr, "section")
+		if sect and ini_sys:section_exist(sect) then
+			local v = ini_sys:r_float_ex(sect, key)
+			if v and v > 0 then
+				sum = sum + v
+			end
+		end
+	end)
+	if key == "kbu_slots" then
+		return math.floor(sum + 0.5)
+	end
+	sum = sum * (tonumber(opt("strength")) or 1)
+	if key == "kbu_drain" then
+		sum = math.min(sum, MAX_REDUCTION)
+	end
+	return sum
+end
+
+-- utils_ui.stats_table["backpack"] is rebuilt from scratch by ish_item_stats.override_stats_table
+-- (G.A.M.M.A. Accurate Defense Values: on its on_game_start and on g_game_difficulty), which runs
+-- after this file: the rows are added again after every rebuild and on the first update.
+local function add_stat_rows()
+	if not (utils_ui and utils_ui.prepare_stats_table and utils_ui.stats_table) then
+		return
+	end
+	utils_ui.prepare_stats_table()
+	local tbl = utils_ui.stats_table["backpack"]
+	if type(tbl) ~= "table" or tbl.kbu_rad then
+		return
+	end
+	for i = 1, #STAT_ROWS do
+		local r = STAT_ROWS[i]
+		tbl[r[1]] = {
+			index = 1 + i, typ = "float", name = r[2], icon_p = r[3], icon_n = "", track = false,
+			magnitude = r[4], unit = r[5], compare = false, sign = true, show_always = false,
+			value_functor = { "a_kreiser_bpu", "stat_value", r[1] },
+		}
+	end
 end
 
 ------------------------------------------------------------------------------------------
@@ -206,7 +297,23 @@ local function apply_mobility()
 	end
 end
 
-local function rebuild(upgrades)
+-- belt cells of the worn outfit without the backpack slot (nil: no outfit, so no belt at all)
+local function outfit_belt_base(actor)
+	local outfit = actor:item_in_slot(7)
+	local c_outfit = outfit and outfit:cast_CustomOutfit()
+	if not c_outfit then
+		return nil
+	end
+	belt_raw = true
+	local ok, n = pcall(c_outfit.get_artefact_count, c_outfit)
+	belt_raw = false
+	if ok and type(n) == "number" then
+		return n
+	end
+	return nil
+end
+
+local function rebuild(upgrades, belt_base)
 	for i = 1, #KEYS do eff[KEYS[i]] = 0 end
 
 	if upgrades then
@@ -242,10 +349,20 @@ local function rebuild(upgrades)
 		eff.kbu_reload, eff.kbu_magload = 0, 0
 	end
 	if opt("en_slots") == false then
-		eff.kbu_slots = 0
+		eff.kbu_slots, eff.kbu_slot_alt = 0, 0
 	end
 
 	eff.kbu_drain  = math.min(eff.kbu_drain, MAX_REDUCTION)
+
+	-- slots that do not fit on the belt (outfit already has MAX_BELT) turn into rad / psy protection
+	slot_bonus = 0
+	if eff.kbu_slots > 0 and eff.kbu_slot_alt > 0 and belt_base then
+		local room = math.max(0, MAX_BELT - belt_base)
+		local unused = math.max(0, eff.kbu_slots - room)
+		if unused > 0 then
+			slot_bonus = eff.kbu_slot_alt * unused / eff.kbu_slots
+		end
+	end
 
 	active = false
 	for i = 1, #KEYS do
@@ -258,7 +375,7 @@ local function rebuild(upgrades)
 	if opt("debug") then
 		local t = {}
 		for i = 1, #KEYS do t[#t + 1] = KEYS[i] .. "=" .. tostring(eff[KEYS[i]]) end
-		printf("[KBU] effects: %s", table.concat(t, " "))
+		printf("[KBU] effects: %s slot_bonus=%s belt_base=%s", table.concat(t, " "), tostring(slot_bonus), tostring(belt_base))
 	end
 end
 
@@ -287,11 +404,14 @@ local function scan()
 	end
 	sig = sig .. "|" .. tostring(opt("strength")) .. tostring(opt("en_hits")) .. tostring(opt("en_stamina"))
 		.. tostring(opt("en_mobility")) .. tostring(opt("en_reload")) .. tostring(opt("en_slots"))
+	-- the outfit decides whether the slot fits or becomes protection
+	local belt_base = list and outfit_belt_base(actor) or nil
+	sig = sig .. "|o" .. tostring(belt_base)
 	if sig == signature then
 		return
 	end
 	signature = sig
-	rebuild(list)
+	rebuild(list, belt_base)
 end
 
 ------------------------------------------------------------------------------------------
@@ -324,6 +444,9 @@ local function scale_hit(shit)
 	local t = shit.type
 	local key = hit_key[t]
 	local red = key and eff[key] or 0
+	if slot_bonus > 0 and (key == "kbu_rad" or key == "kbu_psy") then
+		red = red + slot_bonus
+	end
 	if back_types[t] and eff.kbu_back > 0 and from_behind(shit) then
 		red = red + eff.kbu_back
 	end
@@ -404,12 +527,15 @@ end
 -- Extra artefact belt slot. CCustomOutfit::get_artefact_count() asks this global hook for the
 -- final value; both the engine (CInventory::BeltWidth) and the inventory UI go through it, so
 -- the extra cell is real. It needs an outfit that is worn (no outfit -> no belt at all) and
--- never raises the belt above MAX_BELT cells.
+-- never raises the belt above MAX_BELT cells (a slot that does not fit becomes slot_bonus).
 local function patch_belt_size()
 	local base = _G.CCustomOutfit_get_artefact_count
 	_G.CCustomOutfit_get_artefact_count = function(count, ...)
 		if type(base) == "function" then
 			count = base(count, ...) or count
+		end
+		if belt_raw then
+			return count
 		end
 		local add = eff.kbu_slots
 		if add > 0 and type(count) == "number" and count < MAX_BELT then
@@ -489,8 +615,13 @@ local function actor_on_update()
 
 end
 
+local stat_rows_retry  -- set in on_game_start: adds the tooltip rows again
+
 local function actor_on_first_update()
 	signature = nil
+	if stat_rows_retry then
+		stat_rows_retry()
+	end
 	scan()
 end
 
@@ -517,6 +648,22 @@ function on_game_start()
 	patch_magazines()
 	patch_engine_callbacks()
 	patch_belt_size()
+	local function try_add_rows()
+		local ok, err = pcall(add_stat_rows)
+		if not ok then
+			printf("![KBU] add_stat_rows failed: %s", tostring(err))
+		end
+	end
+	try_add_rows()
+	if ish_item_stats and type(ish_item_stats.override_stats_table) == "function" then
+		local base_override = ish_item_stats.override_stats_table
+		ish_item_stats.override_stats_table = function(...)
+			local r = base_override(...)
+			try_add_rows()
+			return r
+		end
+	end
+	stat_rows_retry = try_add_rows
 
 	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
 	RegisterScriptCallback("actor_on_update", actor_on_update)

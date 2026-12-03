@@ -12,7 +12,7 @@
 ;-- Property descriptors (used only by the Lua upgrade UIs; intentionally NOT listed in
 ;-- [upgrades_properties], so the engine never has to resolve their functor).
 [prop_kbu_weight]
-name     = st_kbu_prop_weight
+name     = ui_inv_outfit_additional_weight
 icon     = ui_am_propery_08
 functor  = a_kreiser_bpu.prop_text
 params   = fire_wound_immunity, cost
@@ -24,37 +24,37 @@ functor  = a_kreiser_bpu.prop_text
 params   = fire_wound_immunity, cost
 
 [prop_kbu_regen]
-name     = st_kbu_prop_regen
+name     = ui_inv_outfit_power_restore
 icon     = ui_am_propery_07
 functor  = a_kreiser_bpu.prop_text
 params   = fire_wound_immunity, cost
 
 [prop_kbu_rad]
-name     = st_kbu_prop_rad
+name     = ui_inv_outfit_radiation_protection
 icon     = ui_am_propery_09
 functor  = a_kreiser_bpu.prop_text
 params   = fire_wound_immunity, cost
 
 [prop_kbu_chem]
-name     = st_kbu_prop_chem
+name     = ui_inv_outfit_chemical_burn_protection
 icon     = ui_am_prop_chem
 functor  = a_kreiser_bpu.prop_text
 params   = fire_wound_immunity, cost
 
 [prop_kbu_burn]
-name     = st_kbu_prop_burn
+name     = ui_inv_outfit_burn_protection
 icon     = ui_am_prop_thermo
 functor  = a_kreiser_bpu.prop_text
 params   = fire_wound_immunity, cost
 
 [prop_kbu_shock]
-name     = st_kbu_prop_shock
+name     = ui_inv_outfit_shock_protection
 icon     = ui_am_prop_electro
 functor  = a_kreiser_bpu.prop_text
 params   = fire_wound_immunity, cost
 
 [prop_kbu_psy]
-name     = st_kbu_prop_psy
+name     = ui_inv_outfit_telepatic_protection
 icon     = ui_am_propery_11
 functor  = a_kreiser_bpu.prop_text
 params   = fire_wound_immunity, cost
@@ -66,8 +66,14 @@ functor  = a_kreiser_bpu.prop_text
 params   = fire_wound_immunity, cost
 
 [prop_kbu_slots]
-name     = st_kbu_prop_slots
+name     = ui_inv_outfit_artefact_count
 icon     = ui_am_prop_artefact
+functor  = a_kreiser_bpu.prop_text
+params   = fire_wound_immunity, cost
+
+[prop_kbu_slot_alt]
+name     = st_kbu_prop_slot_alt
+icon     = ui_am_propery_09
 functor  = a_kreiser_bpu.prop_text
 params   = fire_wound_immunity, cost
 
@@ -195,6 +201,7 @@ additional_inventory_weight2 = 1
 [up_sect_fiftha_kbu_s]
 cost                    = 500
 kbu_slots               = 1
+kbu_slot_alt            = 0.03
 kbu_rad                 = 0.02
 
 [up_sect_fifthc_kbu_s]
@@ -623,7 +630,7 @@ prereq_functor          = inventory_upgrades.prereq_functor_a
 prereq_tooltip_functor  = inventory_upgrades.prereq_tooltip_functor_a
 prereq_params           =
 
-property                = prop_kbu_slots, prop_kbu_rad
+property                = prop_kbu_slots, prop_kbu_slot_alt, prop_kbu_rad
 
 name                    = st_kbu_comp_a_name
 description             = st_kbu_comp_a_descr
@@ -690,7 +697,7 @@ property                = prop_kbu_rad, prop_kbu_psy
 
 name                    = st_kbu_comp_e_name
 description             = st_kbu_comp_e_descr
-icon                    = ui_inGame2_upgrade_outfit_arty_2
+icon                    = ui_inGame2_upgrade_outfit_psi_2
 kbu_kit                 = magical
 
 [up_gr_firstab_kbu_s]
@@ -832,6 +839,7 @@ additional_inventory_weight2 = 1
 [up_sect_fiftha_kbu_m]
 cost                    = 1000
 kbu_slots               = 1
+kbu_slot_alt            = 0.04
 kbu_rad                 = 0.03
 
 [up_sect_fifthc_kbu_m]
@@ -1260,7 +1268,7 @@ prereq_functor          = inventory_upgrades.prereq_functor_a
 prereq_tooltip_functor  = inventory_upgrades.prereq_tooltip_functor_a
 prereq_params           =
 
-property                = prop_kbu_slots, prop_kbu_rad
+property                = prop_kbu_slots, prop_kbu_slot_alt, prop_kbu_rad
 
 name                    = st_kbu_comp_a_name
 description             = st_kbu_comp_a_descr
@@ -1327,7 +1335,7 @@ property                = prop_kbu_rad, prop_kbu_psy
 
 name                    = st_kbu_comp_e_name
 description             = st_kbu_comp_e_descr
-icon                    = ui_inGame2_upgrade_outfit_arty_2
+icon                    = ui_inGame2_upgrade_outfit_psi_2
 kbu_kit                 = magical
 
 [up_gr_firstab_kbu_m]
@@ -1469,6 +1477,7 @@ additional_inventory_weight2 = 2
 [up_sect_fiftha_kbu_h]
 cost                    = 2000
 kbu_slots               = 1
+kbu_slot_alt            = 0.05
 kbu_rad                 = 0.04
 
 [up_sect_fifthc_kbu_h]
@@ -1897,7 +1906,7 @@ prereq_functor          = inventory_upgrades.prereq_functor_a
 prereq_tooltip_functor  = inventory_upgrades.prereq_tooltip_functor_a
 prereq_params           =
 
-property                = prop_kbu_slots, prop_kbu_rad
+property                = prop_kbu_slots, prop_kbu_slot_alt, prop_kbu_rad
 
 name                    = st_kbu_comp_a_name
 description             = st_kbu_comp_a_descr
@@ -1964,7 +1973,7 @@ property                = prop_kbu_rad, prop_kbu_psy
 
 name                    = st_kbu_comp_e_name
 description             = st_kbu_comp_e_descr
-icon                    = ui_inGame2_upgrade_outfit_arty_2
+icon                    = ui_inGame2_upgrade_outfit_psi_2
 kbu_kit                 = magical
 
 [up_gr_firstab_kbu_h]
@@ -2106,6 +2115,7 @@ additional_inventory_weight2 = 2
 [up_sect_fiftha_kbu_e]
 cost                    = 3500
 kbu_slots               = 1
+kbu_slot_alt            = 0.06
 kbu_rad                 = 0.05
 
 [up_sect_fifthc_kbu_e]
@@ -2534,7 +2544,7 @@ prereq_functor          = inventory_upgrades.prereq_functor_a
 prereq_tooltip_functor  = inventory_upgrades.prereq_tooltip_functor_a
 prereq_params           =
 
-property                = prop_kbu_slots, prop_kbu_rad
+property                = prop_kbu_slots, prop_kbu_slot_alt, prop_kbu_rad
 
 name                    = st_kbu_comp_a_name
 description             = st_kbu_comp_a_descr
@@ -2601,7 +2611,7 @@ property                = prop_kbu_rad, prop_kbu_psy
 
 name                    = st_kbu_comp_e_name
 description             = st_kbu_comp_e_descr
-icon                    = ui_inGame2_upgrade_outfit_arty_2
+icon                    = ui_inGame2_upgrade_outfit_psi_2
 kbu_kit                 = magical
 
 [up_gr_firstab_kbu_e]

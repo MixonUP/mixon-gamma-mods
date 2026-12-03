@@ -10,7 +10,7 @@ You cannot run the game; the author tests in-game. Do **not** commit, push or pu
 |---|---|---|---|---|
 | Zone Operations (Mixon) | 1.2.0 | faction operations: lead allied squads, captured places keep a garrison, services and a commander with tasks | `zop_*.script`, `modxml_zop.script` | `docs/codex/ZONE_OPERATIONS_CODEX.md` |
 | Mixon Companion Training | 11.0.0 | companion XP, 10 levels, 7 perk branches, PDA-style training window, medic, player knockdown + revive, artefact search, voiced banter (RU/EN) | `cup_*.script`, `a_cup_prehit.script`, `modxml_cup.script` | this file + `mods/Mixon Companion Training/README_RU.txt` |
-| Mixon Backpack Upgrades | 1.0.0 | upgrade trees for backpacks at technicians: 4 classes, 5 columns, +1 artefact slot, damage reduction capped at 50% | `a_kreiser_bpu.script`, `kreiser_bpu_mcm.script` | this file |
+| Mixon Backpack Upgrades | 1.1.0 | upgrade trees for backpacks at technicians: 4 classes, 5 columns, +1 artefact slot (rad/psy res instead on 5-slot outfits), damage reduction capped at 50% | `a_kreiser_bpu.script`, `kreiser_bpu_mcm.script` | this file |
 | Zombie Raid (Mixon) | 1 | zombie horde on F10 or at random, 4 sizes, "repel the attack" task, pay by kills | `zzz_kreiser_zombie_horde*.script` | this file |
 | Carry Weight (Mixon) | 1 | +10..150 kg carry weight slider via Experience Framework `weight.add_weight` | `zzz_kreiser_carry_plus50.script`, `zzz_mixon_carry_mcm.script` | this file |
 | Legendary Mutants (Mixon) | — | not written yet; full design and task pack | — | `docs/codex/LEGENDARY_MUTANTS_CODEX.md` |

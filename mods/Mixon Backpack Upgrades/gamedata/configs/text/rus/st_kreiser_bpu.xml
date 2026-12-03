@@ -34,31 +34,31 @@
 		<text>Защитная пропитка</text>
 	</string>
 	<string id="st_kbu_prot_a_descr">
-		<text>Ткань рюкзака обработана защитным составом. Слегка ослабляет радиационные и химические поражения владельца.</text>
+		<text>Ткань рюкзака обработана защитным составом. Немного добавляет радиозащиты и химзащиты.</text>
 	</string>
 	<string id="st_kbu_prot_c_name">
 		<text>Свинцовая подкладка</text>
 	</string>
 	<string id="st_kbu_prot_c_descr">
-		<text>Листы просвинцованной резины в спинке и стенках. Снижает получаемое радиационное облучение.\n \nВыбор: исключает «Химзащитный чехол».</text>
+		<text>Листы просвинцованной резины в спинке и стенках. Добавляет радиозащиту.\n \nВыбор: исключает «Химзащитный чехол».</text>
 	</string>
 	<string id="st_kbu_prot_d_name">
 		<text>Химзащитный чехол</text>
 	</string>
 	<string id="st_kbu_prot_d_descr">
-		<text>Герметичный чехол из прорезиненной ткани. Снижает урон от химических ожогов.\n \nВыбор: исключает «Свинцовую подкладку».</text>
+		<text>Герметичный чехол из прорезиненной ткани. Добавляет химзащиту.\n \nВыбор: исключает «Свинцовую подкладку».</text>
 	</string>
 	<string id="st_kbu_prot_e_name">
 		<text>Термоизоляция</text>
 	</string>
 	<string id="st_kbu_prot_e_descr">
-		<text>Слой огнестойкого волокна и фольги. Снижает урон от огня и жара.\n \nВыбор: исключает «Диэлектрическую прокладку».</text>
+		<text>Слой огнестойкого волокна и фольги. Добавляет термозащиту.\n \nВыбор: исключает «Диэлектрическую прокладку».</text>
 	</string>
 	<string id="st_kbu_prot_f_name">
 		<text>Диэлектрическая прокладка</text>
 	</string>
 	<string id="st_kbu_prot_f_descr">
-		<text>Изолирующий слой и заземляющая шина каркаса. Снижает урон от электричества.\n \nВыбор: исключает «Термоизоляцию».</text>
+		<text>Изолирующий слой и заземляющая шина каркаса. Добавляет электрозащиту.\n \nВыбор: исключает «Термоизоляцию».</text>
 	</string>
 	<string id="st_kbu_ergo_a_name">
 		<text>Анатомические лямки</text>
@@ -76,7 +76,7 @@
 		<text>Кевларовая вставка</text>
 	</string>
 	<string id="st_kbu_ergo_d_descr">
-		<text>Кевларовый пакет в спинке рюкзака. Снижает урон от пуль, осколков и когтей при попаданиях в спину.\n \nВыбор: исключает «Поясной ремень».</text>
+		<text>Кевларовый пакет в спинке рюкзака. Защита спины: пули, осколки, взрывы и когти, попавшие в спину, наносят меньше урона.\n \nВыбор: исключает «Поясной ремень».</text>
 	</string>
 	<string id="st_kbu_ergo_e_name">
 		<text>Система распределения веса</text>
@@ -118,55 +118,34 @@
 		<text>Контейнерный отсек</text>
 	</string>
 	<string id="st_kbu_comp_a_descr">
-		<text>Экранированное гнездо под артефакт с выводом на пояс: +1 ячейка для артефакта (нужен надетый костюм, всего не больше 5 ячеек). Свинцовая обкладка гнезда заодно немного снижает радиационное облучение.</text>
+		<text>Экранированное гнездо под артефакт с выводом на пояс: +1 ячейка для артефакта. Если у костюма уже 5 ячеек (больше игра не позволяет), гнездо вместо ячейки добавляет радиозащиту и пси-защиту. Свинцовая обкладка гнезда заодно немного добавляет радиозащиты.</text>
 	</string>
 	<string id="st_kbu_comp_c_name">
 		<text>Свинцовый отсек</text>
 	</string>
 	<string id="st_kbu_comp_c_descr">
-		<text>Стенки отсека усилены свинцовыми пластинами. Дополнительно снижает радиационное облучение.\n \nВыбор: исключает «Пси-экран».</text>
+		<text>Стенки отсека усилены свинцовыми пластинами. Добавляет ещё радиозащиты.\n \nВыбор: исключает «Пси-экран».</text>
 	</string>
 	<string id="st_kbu_comp_d_name">
 		<text>Пси-экран</text>
 	</string>
 	<string id="st_kbu_comp_d_descr">
-		<text>Сетка из экранирующего сплава в стенках рюкзака. Снижает пси-воздействие на владельца.\n \nВыбор: исключает «Свинцовый отсек».</text>
+		<text>Сетка из экранирующего сплава в стенках рюкзака. Добавляет пси-защиту.\n \nВыбор: исключает «Свинцовый отсек».</text>
 	</string>
 	<string id="st_kbu_comp_e_name">
 		<text>Экранированный модуль</text>
 	</string>
 	<string id="st_kbu_comp_e_descr">
-		<text>Комбинированный экранирующий модуль. Немного снижает радиационное облучение и пси-воздействие.</text>
-	</string>
-	<string id="st_kbu_prop_weight">
-		<text>Переносимый вес</text>
-	</string>
+		<text>Комбинированный экранирующий модуль. Немного добавляет радиозащиты и пси-защиты.</text>
+	</string>
 	<string id="st_kbu_prop_drain">
-		<text>Расход выносливости</text>
-	</string>
-	<string id="st_kbu_prop_regen">
-		<text>Восстановление выносливости</text>
-	</string>
-	<string id="st_kbu_prop_rad">
-		<text>Радиационное облучение</text>
-	</string>
-	<string id="st_kbu_prop_chem">
-		<text>Химический ожог</text>
-	</string>
-	<string id="st_kbu_prop_burn">
-		<text>Урон от огня</text>
-	</string>
-	<string id="st_kbu_prop_shock">
-		<text>Урон от электричества</text>
-	</string>
-	<string id="st_kbu_prop_psy">
-		<text>Пси-воздействие</text>
-	</string>
+		<text>Экономия выносливости при движении</text>
+	</string>
 	<string id="st_kbu_prop_back">
-		<text>Урон при попадании в спину</text>
-	</string>
-	<string id="st_kbu_prop_slots">
-		<text>Ячейки для артефактов</text>
+		<text>Защита спины</text>
+	</string>
+	<string id="st_kbu_prop_slot_alt">
+		<text>Рад. и пси-защита вместо ячейки</text>
 	</string>
 	<string id="st_kbu_prop_sprint">
 		<text>Скорость спринта</text>
@@ -182,10 +161,7 @@
 	</string>
 	<string id="st_kbu_prop_magload">
 		<text>Скорость снаряжения магазинов</text>
-	</string>
-	<string id="st_kbu_unit_persec">
-		<text>%/с</text>
-	</string>
+	</string>
 	<string id="ui_mcm_menu_kreiser_bpu">
 		<text>Улучшения рюкзаков</text>
 	</string>
@@ -196,10 +172,10 @@
 		<text>Настройка скриптовых эффектов улучшений рюкзака. Вес рюкзака (кг) задаётся конфигами и здесь не меняется.</text>
 	</string>
 	<string id="ui_mcm_kreiser_bpu_strength">
-		<text>Сила эффектов (множитель)</text>
+		<text>Сила эффектов</text>
 	</string>
 	<string id="ui_mcm_kreiser_bpu_strength_desc">
-		<text>Общий множитель всех скриптовых эффектов улучшений (защита, выносливость, скорость, перезарядка).</text>
+		<text>Множитель всех скриптовых эффектов улучшений рюкзака (защита, выносливость, скорость, перезарядка). x1 — обычные значения, x2–x5 — сильнее. Ячейка для артефакта не умножается. Защита от одного вида урона не больше 50 %.</text>
 	</string>
 	<string id="ui_mcm_kreiser_bpu_en_hits">
 		<text>Защита от урона</text>
@@ -236,5 +212,20 @@
 	</string>
 	<string id="ui_mcm_kreiser_bpu_debug_desc">
 		<text>Писать в лог суммарные эффекты при смене рюкзака или улучшений.</text>
+	</string>
+	<string id="ui_mcm_lst_kbu_x1">
+		<text>x1 (обычный)</text>
+	</string>
+	<string id="ui_mcm_lst_kbu_x2">
+		<text>x2</text>
+	</string>
+	<string id="ui_mcm_lst_kbu_x3">
+		<text>x3</text>
+	</string>
+	<string id="ui_mcm_lst_kbu_x4">
+		<text>x4</text>
+	</string>
+	<string id="ui_mcm_lst_kbu_x5">
+		<text>x5</text>
 	</string>
 </string_table>

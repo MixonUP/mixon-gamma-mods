@@ -27,7 +27,8 @@ function on_mcm_load()
 	local op = { id = "kreiser_bpu", sh = true, gr = {
 		{ id = "title", type = "slide", link = "ui_options_slider_gameplay_diff", text = "ui_mcm_kreiser_bpu_title", size = {512, 50}, spacing = 20 },
 		{ id = "desc", type = "desc", text = "ui_mcm_kreiser_bpu_desc" },
-		{ id = "strength",    type = "track", val = 2, min = 0.5, max = 1.5, step = 0.05, def = defaults.strength },
+		{ id = "strength",    type = "list", val = 2, def = defaults.strength,
+			content = { {1, "kbu_x1"}, {2, "kbu_x2"}, {3, "kbu_x3"}, {4, "kbu_x4"}, {5, "kbu_x5"} } },
 		{ id = "en_hits",     type = "check", val = 1, def = defaults.en_hits },
 		{ id = "en_stamina",  type = "check", val = 1, def = defaults.en_stamina },
 		{ id = "en_mobility", type = "check", val = 1, def = defaults.en_mobility },

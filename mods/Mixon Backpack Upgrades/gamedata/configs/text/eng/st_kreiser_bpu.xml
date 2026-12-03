@@ -34,31 +34,31 @@
 		<text>Protective impregnation</text>
 	</string>
 	<string id="st_kbu_prot_a_descr">
-		<text>The fabric is treated with a protective compound. Slightly weakens radiation and chemical damage to the wearer.</text>
+		<text>The fabric is treated with a protective compound. Adds a little radiation and chemical protection.</text>
 	</string>
 	<string id="st_kbu_prot_c_name">
 		<text>Lead lining</text>
 	</string>
 	<string id="st_kbu_prot_c_descr">
-		<text>Leaded rubber sheets in the back panel and walls. Reduces incoming radiation.\n \nChoice: excludes "Chemical cover".</text>
+		<text>Leaded rubber sheets in the back panel and walls. Adds radiation protection.\n \nChoice: excludes "Chemical cover".</text>
 	</string>
 	<string id="st_kbu_prot_d_name">
 		<text>Chemical cover</text>
 	</string>
 	<string id="st_kbu_prot_d_descr">
-		<text>Sealed rubberized cover. Reduces chemical burn damage.\n \nChoice: excludes "Lead lining".</text>
+		<text>Sealed rubberized cover. Adds chemical protection.\n \nChoice: excludes "Lead lining".</text>
 	</string>
 	<string id="st_kbu_prot_e_name">
 		<text>Thermal insulation</text>
 	</string>
 	<string id="st_kbu_prot_e_descr">
-		<text>A layer of fire-resistant fibre and foil. Reduces fire and heat damage.\n \nChoice: excludes "Dielectric layer".</text>
+		<text>A layer of fire-resistant fibre and foil. Adds burn protection (fire and heat).\n \nChoice: excludes "Dielectric layer".</text>
 	</string>
 	<string id="st_kbu_prot_f_name">
 		<text>Dielectric layer</text>
 	</string>
 	<string id="st_kbu_prot_f_descr">
-		<text>Insulating layer and a grounded frame rail. Reduces electric damage.\n \nChoice: excludes "Thermal insulation".</text>
+		<text>Insulating layer and a grounded frame rail. Adds electrical protection.\n \nChoice: excludes "Thermal insulation".</text>
 	</string>
 	<string id="st_kbu_ergo_a_name">
 		<text>Anatomic straps</text>
@@ -76,7 +76,7 @@
 		<text>Kevlar insert</text>
 	</string>
 	<string id="st_kbu_ergo_d_descr">
-		<text>A kevlar pack in the back panel. Reduces bullet, shrapnel and claw damage when hit from behind.\n \nChoice: excludes "Hip belt".</text>
+		<text>A kevlar pack in the back panel. Back protection: bullets, shrapnel, blasts and claws that hit you from behind do less damage.\n \nChoice: excludes "Hip belt".</text>
 	</string>
 	<string id="st_kbu_ergo_e_name">
 		<text>Load distribution system</text>
@@ -118,74 +118,50 @@
 		<text>Container compartment</text>
 	</string>
 	<string id="st_kbu_comp_a_descr">
-		<text>A shielded artefact socket wired to the belt: +1 artefact slot (an outfit must be worn, 5 slots at most). Its lead lining also slightly reduces incoming radiation.</text>
+		<text>A shielded artefact socket wired to the belt: +1 artefact slot. If the outfit already has 5 slots (the game allows no more), the socket adds radiation and psy protection instead. Its lead lining also adds a little radiation protection.</text>
 	</string>
 	<string id="st_kbu_comp_c_name">
 		<text>Lead compartment</text>
 	</string>
 	<string id="st_kbu_comp_c_descr">
-		<text>The compartment walls are reinforced with lead plates. Further reduces incoming radiation.\n \nChoice: excludes "Psi screen".</text>
+		<text>The compartment walls are reinforced with lead plates. Adds more radiation protection.\n \nChoice: excludes "Psi screen".</text>
 	</string>
 	<string id="st_kbu_comp_d_name">
 		<text>Psi screen</text>
 	</string>
 	<string id="st_kbu_comp_d_descr">
-		<text>A mesh of shielding alloy in the backpack walls. Reduces psi damage to the wearer.\n \nChoice: excludes "Lead compartment".</text>
+		<text>A mesh of shielding alloy in the backpack walls. Adds psi protection.\n \nChoice: excludes "Lead compartment".</text>
 	</string>
 	<string id="st_kbu_comp_e_name">
 		<text>Shielded module</text>
 	</string>
 	<string id="st_kbu_comp_e_descr">
-		<text>A combined shielding module. Slightly reduces incoming radiation and psi damage.</text>
-	</string>
-	<string id="st_kbu_prop_weight">
-		<text>Carry weight</text>
-	</string>
+		<text>A combined shielding module. Adds a little radiation and psi protection.</text>
+	</string>
 	<string id="st_kbu_prop_drain">
-		<text>Stamina drain</text>
-	</string>
-	<string id="st_kbu_prop_regen">
-		<text>Stamina recovery</text>
-	</string>
-	<string id="st_kbu_prop_rad">
-		<text>Radiation damage</text>
-	</string>
-	<string id="st_kbu_prop_chem">
-		<text>Chemical burn damage</text>
-	</string>
-	<string id="st_kbu_prop_burn">
-		<text>Fire damage</text>
-	</string>
-	<string id="st_kbu_prop_shock">
-		<text>Electric damage</text>
-	</string>
-	<string id="st_kbu_prop_psy">
-		<text>Psi damage</text>
-	</string>
+		<text>%c[0,255,255,255]Stamina Drain Reduction:</text>
+	</string>
 	<string id="st_kbu_prop_back">
-		<text>Damage when hit from behind</text>
-	</string>
-	<string id="st_kbu_prop_slots">
-		<text>Artefact slots</text>
+		<text>%c[0,255,255,255]Rear Protection:</text>
+	</string>
+	<string id="st_kbu_prop_slot_alt">
+		<text>%c[0,255,255,255]Rad and Psy Res Instead of Slot:</text>
 	</string>
 	<string id="st_kbu_prop_sprint">
-		<text>Sprint speed</text>
+		<text>%c[0,255,255,255]Sprint Speed:</text>
 	</string>
 	<string id="st_kbu_prop_run">
-		<text>Run speed</text>
+		<text>%c[0,255,255,255]Run Speed:</text>
 	</string>
 	<string id="st_kbu_prop_jump">
-		<text>Jump height</text>
+		<text>%c[0,255,255,255]Jump Height:</text>
 	</string>
 	<string id="st_kbu_prop_reload">
-		<text>Reload speed</text>
+		<text>%c[0,255,255,255]Reload Speed:</text>
 	</string>
 	<string id="st_kbu_prop_magload">
-		<text>Magazine loading speed</text>
-	</string>
-	<string id="st_kbu_unit_persec">
-		<text>%/s</text>
-	</string>
+		<text>%c[0,255,255,255]Mag Loading Speed:</text>
+	</string>
 	<string id="ui_mcm_menu_kreiser_bpu">
 		<text>Backpack Upgrades</text>
 	</string>
@@ -196,10 +172,10 @@
 		<text>Settings of the scripted backpack upgrade effects. Carry weight (kg) comes from configs and is not changed here.</text>
 	</string>
 	<string id="ui_mcm_kreiser_bpu_strength">
-		<text>Effect strength (multiplier)</text>
+		<text>Effect strength</text>
 	</string>
 	<string id="ui_mcm_kreiser_bpu_strength_desc">
-		<text>Global multiplier for all scripted upgrade effects (protection, stamina, speed, reload).</text>
+		<text>Multiplies all scripted backpack upgrade effects (protection, stamina, speed, reload). x1 is the normal value, x2-x5 are stronger. The artefact slot is not multiplied. Protection against one damage type is capped at 50%.</text>
 	</string>
 	<string id="ui_mcm_kreiser_bpu_en_hits">
 		<text>Damage protection</text>
@@ -236,5 +212,20 @@
 	</string>
 	<string id="ui_mcm_kreiser_bpu_debug_desc">
 		<text>Print the summed effects to the log whenever the backpack or its upgrades change.</text>
+	</string>
+	<string id="ui_mcm_lst_kbu_x1">
+		<text>x1 (normal)</text>
+	</string>
+	<string id="ui_mcm_lst_kbu_x2">
+		<text>x2</text>
+	</string>
+	<string id="ui_mcm_lst_kbu_x3">
+		<text>x3</text>
+	</string>
+	<string id="ui_mcm_lst_kbu_x4">
+		<text>x4</text>
+	</string>
+	<string id="ui_mcm_lst_kbu_x5">
+		<text>x5</text>
 	</string>
 </string_table>
