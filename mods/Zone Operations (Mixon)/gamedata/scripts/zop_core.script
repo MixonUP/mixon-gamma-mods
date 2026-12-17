@@ -1225,6 +1225,24 @@ local STEPS = { muster = step_muster, assault = step_assault, wait = step_wait, 
 
 -- One-time fixes for saves made with older versions (st.fixed is saved)
 local migrated = false
+-- 1.3.1: see migrate(). Only the lamp ZOP placed: same section, Agroprom, at its table
+local FACTORY_LAMP = { section = "placeable_lamp1", level = "l03_agroprom", x = -5.60, y = 8.35, z = 4.08 }
+function remove_factory_lamp()
+	local sim, gg = alife(), game_graph()
+	local at = vector():set(FACTORY_LAMP.x, FACTORY_LAMP.y, FACTORY_LAMP.z)
+	for id = 1, 65534 do
+		local se = sim:object(id)
+		if se and se:section_name() == FACTORY_LAMP.section and se.position:distance_to(at) < 2
+			and sim:level_name(gg:vertex(se.m_game_vertex_id):level_id()) == FACTORY_LAMP.level then
+			if hf_obj_manager and hf_obj_manager.delete_data then
+				pcall(hf_obj_manager.delete_data, id)
+			end
+			sim:release(se, true)
+			printf("[ZOP] removed the Agroprom table lamp %s (renderer flags crash on some engines)", tostring(id))
+		end
+	end
+end
+
 local function migrate()
 	migrated = true
 	st.fixed = st.fixed or {}
@@ -1255,6 +1273,14 @@ local function migrate()
 	end
 	for _, o in pairs(zop_world.all()) do
 		zop_spawn.upgrade_set(o.garrison)
+	end
+	-- 1.3.1: the lamp on the Clear Sky table at Agroprom (csky_factory props) crashed some
+	-- engine builds ("no renderer type set for hanging-lamp"): Hideout Furniture rewrites the
+	-- lamp packet and on other engines the renderer flags come out empty. The lamp is no longer
+	-- placed; remove the one already standing in older saves
+	if st.props and st.props.csky_factory and not st.fixed.factory_lamp then
+		pcall(remove_factory_lamp)
+		st.fixed.factory_lamp = true
 	end
 end
 
